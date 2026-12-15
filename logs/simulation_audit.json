@@ -1,0 +1,2166 @@
+[
+  {
+    "timestamp": "2026-11-25T01:00:50.572044",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-11-25T01:00:50.907454",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:00:51.295443",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:00:51.862028",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:00:52.455445",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:00:53.116596",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-01",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Alpha",
+        "department": "Cleaning",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:00",
+        "simulation": true
+      },
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:01:03.571760",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "BAG-01",
+        "resource_type": "Baggage Team",
+        "name": "Baggage Team Alpha",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:10",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-02",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Bravo",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX405",
+        "capacity": 2,
+        "available_from": "19:20",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:54:24.394685",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-11-25T01:54:24.739358",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:54:25.076958",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:54:27.316692",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:54:27.615208",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:54:27.964698",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-01",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Alpha",
+        "department": "Cleaning",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:00",
+        "simulation": true
+      },
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T01:54:30.408145",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "BAG-01",
+        "resource_type": "Baggage Team",
+        "name": "Baggage Team Alpha",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:10",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-02",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Bravo",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX405",
+        "capacity": 2,
+        "available_from": "19:20",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T23:57:24.581092",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-11-25T23:57:25.071717",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T23:57:25.736199",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T23:57:26.493527",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T23:57:27.316670",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T23:57:30.202200",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-01",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Alpha",
+        "department": "Cleaning",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:00",
+        "simulation": true
+      },
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-25T23:57:44.311703",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "BAG-01",
+        "resource_type": "Baggage Team",
+        "name": "Baggage Team Alpha",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:10",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-02",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Bravo",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX405",
+        "capacity": 2,
+        "available_from": "19:20",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:06:29.177252",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-11-26T00:06:29.808522",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:06:31.436731",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:06:32.397844",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:06:34.319918",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:06:35.063688",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-01",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Alpha",
+        "department": "Cleaning",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:00",
+        "simulation": true
+      },
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:06:39.327999",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "BAG-01",
+        "resource_type": "Baggage Team",
+        "name": "Baggage Team Alpha",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:10",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-02",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Bravo",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX405",
+        "capacity": 2,
+        "available_from": "19:20",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:07:27.145930",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-11-26T00:07:27.546928",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:07:28.173886",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:07:44.354812",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-11-26T00:07:51.090244",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:07:52.139234",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:08:11.088365",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:08:11.663118",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:08:12.931089",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-01",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Alpha",
+        "department": "Cleaning",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:00",
+        "simulation": true
+      },
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T00:08:21.664307",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "BAG-01",
+        "resource_type": "Baggage Team",
+        "name": "Baggage Team Alpha",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:10",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-02",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Bravo",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX405",
+        "capacity": 2,
+        "available_from": "19:20",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T17:41:40.119314",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-11-26T17:41:40.677263",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T17:41:41.212546",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T17:41:41.589466",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-01",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Alpha",
+        "department": "Cleaning",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:00",
+        "simulation": true
+      },
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T17:41:43.108726",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "BAG-01",
+        "resource_type": "Baggage Team",
+        "name": "Baggage Team Alpha",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:10",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-02",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Bravo",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX405",
+        "capacity": 2,
+        "available_from": "19:20",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T17:41:49.427946",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-26T17:42:07.137593",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T11:58:45.718824",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-11-28T11:58:47.144615",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T11:58:48.582459",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T11:58:49.815894",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T11:58:51.026575",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T11:58:52.271208",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-01",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Alpha",
+        "department": "Cleaning",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:00",
+        "simulation": true
+      },
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T11:59:00.670121",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "BAG-01",
+        "resource_type": "Baggage Team",
+        "name": "Baggage Team Alpha",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:10",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-02",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Bravo",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX405",
+        "capacity": 2,
+        "available_from": "19:20",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T14:04:51.849329",
+    "tool": "get_flight_details",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": {
+      "flight_id": "AX218",
+      "airline": "AeroX Airways",
+      "flight_number": "AX218",
+      "aircraft": "A320",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "arrival_time": "18:07",
+      "scheduled_arrival": "18:00",
+      "departure_time": "19:25",
+      "scheduled_departure": "19:15",
+      "gate": "B12",
+      "status": "Turnaround in progress",
+      "delay_minutes": 7,
+      "passengers": 164,
+      "turnaround_status": "At risk",
+      "simulation": true
+    }
+  },
+  {
+    "timestamp": "2026-12-15T14:04:52.198901",
+    "tool": "get_tasks_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "task_id": "TASK001",
+        "flight_id": "AX218",
+        "department": "Cleaning",
+        "task_name": "Aircraft cabin cleaning",
+        "assigned_team": "CLEAN-01",
+        "status": "Delayed",
+        "planned_start": "18:15",
+        "planned_end": "18:35",
+        "actual_start": "18:18",
+        "actual_end": null,
+        "delay_minutes": 15,
+        "priority": "High",
+        "dependency": "Passenger disembarkation",
+        "notes": "Cleaning equipment malfunction",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK002",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Unload incoming baggage",
+        "assigned_team": "BAG-01",
+        "status": "Completed",
+        "planned_start": "18:10",
+        "planned_end": "18:30",
+        "actual_start": "18:12",
+        "actual_end": "18:32",
+        "delay_minutes": 2,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Incoming baggage unloading completed",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK003",
+        "flight_id": "AX218",
+        "department": "Baggage",
+        "task_name": "Load outgoing baggage",
+        "assigned_team": "BAG-02",
+        "status": "Delayed",
+        "planned_start": "18:45",
+        "planned_end": "19:05",
+        "actual_start": "18:48",
+        "actual_end": null,
+        "delay_minutes": 10,
+        "priority": "High",
+        "dependency": "Baggage sorting completed",
+        "notes": "Insufficient baggage carts available",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK004",
+        "flight_id": "AX218",
+        "department": "Ground Handling",
+        "task_name": "Aircraft preparation and checks",
+        "assigned_team": "GROUND-01",
+        "status": "In Progress",
+        "planned_start": "18:40",
+        "planned_end": "19:10",
+        "actual_start": "18:42",
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Aircraft arrival",
+        "notes": "Routine turnaround preparation",
+        "simulation": true
+      },
+      {
+        "task_id": "TASK005",
+        "flight_id": "AX218",
+        "department": "Boarding",
+        "task_name": "Passenger boarding",
+        "assigned_team": "BOARD-01",
+        "status": "Pending",
+        "planned_start": "19:05",
+        "planned_end": "19:20",
+        "actual_start": null,
+        "actual_end": null,
+        "delay_minutes": 0,
+        "priority": "High",
+        "dependency": "Cleaning and aircraft readiness",
+        "notes": "Boarding cannot begin until aircraft readiness conditions are satisfied",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T14:04:52.725107",
+    "tool": "get_incidents_for_flight",
+    "arguments": {
+      "flight_id": "AX218"
+    },
+    "result": [
+      {
+        "incident_id": "INC-001",
+        "flight_id": "AX218",
+        "incident_type": "Turnaround disruption",
+        "severity": "High",
+        "status": "Open",
+        "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+        "reported_at": "18:45",
+        "root_cause": null,
+        "assigned_to": "Airport Operations",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T14:04:53.550000",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T14:04:54.184021",
+    "tool": "get_available_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T14:04:54.785471",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Cleaning"
+    },
+    "result": [
+      {
+        "resource_id": "CLEAN-01",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Alpha",
+        "department": "Cleaning",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:00",
+        "simulation": true
+      },
+      {
+        "resource_id": "CLEAN-02",
+        "resource_type": "Cleaning Team",
+        "name": "Cleaning Team Bravo",
+        "department": "Cleaning",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 1,
+        "available_from": "18:45",
+        "simulation": true
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T14:05:06.042746",
+    "tool": "get_department_resources",
+    "arguments": {
+      "department": "Baggage"
+    },
+    "result": [
+      {
+        "resource_id": "BAG-01",
+        "resource_type": "Baggage Team",
+        "name": "Baggage Team Alpha",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX218",
+        "capacity": 1,
+        "available_from": "19:10",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-01",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Alpha",
+        "department": "Baggage",
+        "status": "Available",
+        "current_assignment": null,
+        "capacity": 4,
+        "available_from": "18:45",
+        "simulation": true
+      },
+      {
+        "resource_id": "CART-02",
+        "resource_type": "Baggage Cart",
+        "name": "Baggage Cart Group Bravo",
+        "department": "Baggage",
+        "status": "Busy",
+        "current_assignment": "AX405",
+        "capacity": 2,
+        "available_from": "19:20",
+        "simulation": true
+      }
+    ]
+  }
+]

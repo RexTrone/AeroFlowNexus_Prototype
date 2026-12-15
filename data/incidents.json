@@ -1,0 +1,26 @@
+[
+  {
+    "incident_id": "INC-001",
+    "flight_id": "AX218",
+    "incident_type": "Turnaround disruption",
+    "severity": "High",
+    "status": "Open",
+    "description": "Cleaning equipment malfunction and baggage cart shortage are affecting turnaround readiness.",
+    "reported_at": "18:45",
+    "root_cause": null,
+    "assigned_to": "Airport Operations",
+    "simulation": true
+  },
+  {
+    "incident_id": "INC-002",
+    "flight_id": "AX731",
+    "incident_type": "Cargo clearance exception",
+    "severity": "Medium",
+    "status": "Under Investigation",
+    "description": "Shipment clearance is on hold pending documentation verification.",
+    "reported_at": "18:50",
+    "root_cause": null,
+    "assigned_to": "Cargo Operations",
+    "simulation": true
+  }
+]

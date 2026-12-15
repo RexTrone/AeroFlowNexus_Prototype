@@ -1,0 +1,79 @@
+[
+  {
+    "resource_id": "CLEAN-01",
+    "resource_type": "Cleaning Team",
+    "name": "Cleaning Team Alpha",
+    "department": "Cleaning",
+    "status": "Busy",
+    "current_assignment": "AX218",
+    "capacity": 1,
+    "available_from": "19:00",
+    "simulation": true
+  },
+  {
+    "resource_id": "CLEAN-02",
+    "resource_type": "Cleaning Team",
+    "name": "Cleaning Team Bravo",
+    "department": "Cleaning",
+    "status": "Available",
+    "current_assignment": null,
+    "capacity": 1,
+    "available_from": "18:45",
+    "simulation": true
+  },
+  {
+    "resource_id": "BAG-01",
+    "resource_type": "Baggage Team",
+    "name": "Baggage Team Alpha",
+    "department": "Baggage",
+    "status": "Busy",
+    "current_assignment": "AX218",
+    "capacity": 1,
+    "available_from": "19:10",
+    "simulation": true
+  },
+  {
+    "resource_id": "CART-01",
+    "resource_type": "Baggage Cart",
+    "name": "Baggage Cart Group Alpha",
+    "department": "Baggage",
+    "status": "Available",
+    "current_assignment": null,
+    "capacity": 4,
+    "available_from": "18:45",
+    "simulation": true
+  },
+  {
+    "resource_id": "CART-02",
+    "resource_type": "Baggage Cart",
+    "name": "Baggage Cart Group Bravo",
+    "department": "Baggage",
+    "status": "Busy",
+    "current_assignment": "AX405",
+    "capacity": 2,
+    "available_from": "19:20",
+    "simulation": true
+  },
+  {
+    "resource_id": "GROUND-01",
+    "resource_type": "Ground Handling Team",
+    "name": "Ground Handling Alpha",
+    "department": "Ground Handling",
+    "status": "Busy",
+    "current_assignment": "AX218",
+    "capacity": 1,
+    "available_from": "19:15",
+    "simulation": true
+  },
+  {
+    "resource_id": "CARGO-01",
+    "resource_type": "Cargo Team",
+    "name": "Cargo Operations Alpha",
+    "department": "Cargo",
+    "status": "Busy",
+    "current_assignment": "AX731",
+    "capacity": 1,
+    "available_from": "19:10",
+    "simulation": true
+  }
+]

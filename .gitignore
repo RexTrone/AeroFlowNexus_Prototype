@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs
+*.log
+
+# IDE settings
+.vscode/
+
+# Temporary files
+tmp/
+temp/
